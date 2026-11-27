@@ -1,268 +1,434 @@
 <!doctype html>
-<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alvorim Nutrição: clínica e reeducação alimentar</title>
-<meta name="description" content="Consultório de nutrição com plano alimentar feito para a sua rotina, acompanhamento por retornos e três formatos de atendimento.">
+<title>Alvorim Nutrição: plano alimentar para a sua semana</title>
+<meta name="description" content="Modelo de site para nutricionista: plano alimentar montado sobre a rotina, com agendamento pelo WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Alvorim Nutrição: clínica e reeducação alimentar">
-<meta property="og:description" content="Plano alimentar feito para a sua rotina, com retornos de acompanhamento.">
+<meta property="og:title" content="Alvorim Nutrição: comer bem na semana que você tem">
+<meta property="og:description" content="Plano alimentar montado sobre a sua rotina, com agendamento pelo WhatsApp.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F5EF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eeecea">
-<!-- <link rel="canonical" href="https://[domínio do cliente]/"> -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
-  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
-  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
-  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
-  --font-display: "Albert Sans", system-ui, sans-serif;
-  --font-text: "Albert Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
+:root{
+  --folha:#17352A; --papel:#F3F5EF; --beterraba:#A3224F; --beterraba-escura:#821A3F; --gema:#F2B632; --broto:#CFE3A8;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --texto:"Atkinson Hyperlegible Next",Verdana,sans-serif;
+  --margem:clamp(20px,5.5vw,80px); --largura:1280px; --respiro:clamp(72px,9vw,128px);
 }
-.rows .rows__name small { display: block; margin-top: var(--s-1); font-weight: 400; font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
-.pic { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
-.pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.plan .tile__media > img { aspect-ratio: 3 / 2; object-fit: cover; }
-.plan h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  #diferenciais .pic, #referencias .pic { height: 260px; aspect-ratio: auto; margin-top: var(--s-6); }
-  #duvidas .grid > .span-6, #agendar .grid > .span-6 { grid-column: 1 / span 6; }
-  #duvidas .grid > .pic, #agendar .grid > .pic { grid-column: 7 / -1; height: 100%; aspect-ratio: auto; margin: 0; }
-  .grid > .plan.span-4 { grid-column: 1 / -1; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; column-gap: var(--s-5); row-gap: var(--s-2); }
-  .plan .tile__media { grid-row: 1 / span 2; }
-  .plan .tile__media > img { aspect-ratio: auto; height: 180px; width: 100%; }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--papel);color:var(--folha);font:400 clamp(16px,.35vw + 15px,18px)/1.6 var(--texto);overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,96px);font-weight:750;font-variation-settings:"wdth" 88;line-height:.95;letter-spacing:-.035em}
+h2{font-size:clamp(34px,3.9vw,56px);font-weight:700;font-variation-settings:"wdth" 90}
+h3{font-size:clamp(23px,2vw,30px);font-weight:650;line-height:1.12}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--beterraba);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--gema)}
+.caixa{width:min(100% - 2 * var(--margem),var(--largura));margin-inline:auto}
+.pular{position:absolute;left:12px;top:-80px;background:var(--folha);color:var(--papel);padding:12px 18px;border-radius:999px;z-index:60}
+.pular:focus{top:12px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:999px;background:var(--beterraba);color:#fff;font:700 17px/1.2 var(--texto);text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s}
+.botao:hover{background:var(--beterraba-escura);transform:translateY(-2px)}
+.botao:active{transform:none}
+.botao img{width:24px;height:24px;flex:none}
+.botao--claro{background:var(--papel);color:var(--folha)}
+.botao--claro:hover{background:#fff}
+.botao--linha{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.botao--linha:hover{background:rgb(243 245 239 / .12)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:var(--papel);border-bottom:1px solid rgb(23 53 42 / .12)}
+.topo .caixa{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;min-height:76px}
+.topo .caixa>.botao{justify-self:end}
+.marca{display:inline-flex;align-items:center;min-height:44px;font:750 25px/1 var(--display);font-variation-settings:"wdth" 85;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.menu{display:flex;gap:28px;margin:0;list-style:none;padding:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px}
+.menu a:hover,.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--beterraba)}
+.topo .botao{min-height:46px;padding:8px 20px;font-size:15px;transition:opacity .25s,visibility .25s,background-color .2s}
+.topo.no-hero .botao{opacity:0;visibility:hidden}
+.abre-menu{display:none;margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--folha);background:transparent;color:var(--folha);font:700 15px var(--texto)}
+
+/* hero: o prato muda com o tipo de dia */
+.hero{position:relative;isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:39%;background:var(--folha)}
+.hero .caixa{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px;align-items:center;min-height:min(760px,calc(100svh - 76px));padding-block:48px 64px}
+.hero h1{max-width:11ch}
+.hero__sub{margin-top:24px;font-size:clamp(18px,1.4vw,21px);max-width:44ch}
+.dias{border:0;margin:36px 0 0;padding:0}
+.dias legend{font-weight:700;padding:0;margin-bottom:12px}
+.dias div{display:flex;flex-wrap:wrap;gap:8px}
+.dias button{min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid var(--folha);background:transparent;color:var(--folha);font:600 16px var(--texto);cursor:pointer;transition:background-color .2s,color .2s}
+.dias button:hover{background:var(--broto)}
+.dias button[aria-pressed="true"]{background:var(--folha);color:var(--papel)}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px}
+.hero .acoes a:not(.botao){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.palco{position:relative;justify-self:end;width:min(100%,600px)}
+.prato{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;padding:14px;box-shadow:0 36px 70px -24px rgb(5 20 14 / .6)}
+.prato__fotos{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.prato__fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:rotate(-38deg) scale(1.25);transition:opacity .45s,transform .8s cubic-bezier(.22,1,.36,1)}
+.prato__fotos img.ativa{opacity:1;transform:none}
+.legenda{position:absolute;left:-6%;bottom:2%;max-width:290px;background:var(--gema);color:var(--folha);border-radius:24px 24px 24px 4px;padding:18px 22px;box-shadow:0 18px 36px -18px rgb(5 20 14 / .55)}
+.legenda strong{display:block;font:700 21px/1.15 var(--display);margin-bottom:4px}
+.legenda span{display:block;font-size:15px;line-height:1.45}
+
+/* método */
+.metodo{padding-block:var(--respiro)}
+.metodo .caixa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.metodo figure{margin:0;position:relative;align-self:stretch;min-height:420px}
+.metodo figure::before{content:"";position:absolute;inset:48px 48px -32px -100vw;background:var(--broto)}
+.metodo figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0 240px 0 0}
+.metodo h2{max-width:14ch}
+.principios{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.principios h3{font-size:22px;margin-bottom:8px}
+.principios p{font-size:16px}
+
+/* quem atende */
+.quem{background:var(--folha);color:var(--papel);padding-block:var(--respiro)}
+.quem .caixa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
+.retrato{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;border:2px dashed var(--broto);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:var(--broto);padding:24px;width:100%;max-width:400px}
+.retrato svg{width:84px;height:84px}
+.quem blockquote{margin:0;font:500 clamp(28px,3vw,44px)/1.15 var(--display);letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+.assinatura{margin-top:24px;color:var(--broto)}
+.assinatura strong{display:block;color:var(--gema);font-size:20px}
+.antes{margin-top:56px;border-top:1px solid rgb(243 245 239 / .25);padding-top:32px}
+.antes h2{font-size:clamp(26px,2.4vw,34px)}
+.antes ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.antes b{display:block;margin-bottom:4px}
+.antes li{font-size:16px}
+
+/* etapas: uma linha do tempo, porque aqui há sequência */
+.etapas{padding-block:var(--respiro)}
+.etapas h2{max-width:16ch}
+.linha{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;position:relative}
+.linha::before{content:"";position:absolute;left:0;right:0;top:67px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--beterraba),var(--gema),var(--broto))}
+.linha li{padding-right:40px}
+.linha .quando{display:block;font:750 clamp(32px,3.4vw,48px)/1 var(--display);font-variation-settings:"wdth" 80;height:56px}
+.linha .ponto{display:block;position:relative;width:28px;height:28px;border-radius:50%;background:var(--papel);border:7px solid var(--folha);margin-bottom:28px}
+.linha p{margin-top:10px;max-width:34ch}
+
+/* planos */
+.planos{background:var(--broto);padding-block:var(--respiro)}
+.planos__topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
+.planos__topo p{max-width:36ch}
+.ofertas{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:20px;margin-top:56px;align-items:center}
+.oferta{background:var(--papel);border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:20px}
+.oferta ul{list-style:none;padding:0;margin:0}
+.oferta li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid rgb(23 53 42 / .14)}
+.oferta li::before{content:"";position:absolute;left:4px;top:17px;width:7px;height:13px;border:solid var(--beterraba);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.oferta .botao{margin-top:8px}
+.oferta .botao--linha:hover{background:var(--broto)}
+.oferta--destaque{background:var(--folha);color:var(--papel);padding-block:56px;box-shadow:0 40px 60px -36px rgb(5 20 14 / .7)}
+.oferta--destaque li{border-color:rgb(243 245 239 / .2)}
+.oferta--destaque li::before{border-color:var(--gema)}
+.selo{align-self:flex-start;background:var(--gema);color:var(--folha);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+
+/* dúvidas */
+.duvidas{padding-block:var(--respiro)}
+.duvidas .caixa{max-width:880px}
+.duvidas h2{margin-bottom:36px}
+details{border-top:2px solid var(--folha)}
+details:last-of-type{border-bottom:2px solid var(--folha)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:76px;cursor:pointer;font:650 clamp(20px,1.8vw,26px)/1.2 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--broto);font:600 26px/1 var(--texto);transition:transform .25s,background-color .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--gema)}
+details p{padding:0 64px 26px 0}
+
+/* fechamento */
+.fim{background:var(--beterraba);color:#fff;padding-block:var(--respiro);overflow:hidden}
+.fim .caixa{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.fim h2{font-size:clamp(44px,6vw,88px);font-variation-settings:"wdth" 84;line-height:.96;max-width:14ch}
+.fim p{margin-top:24px;font-size:20px}
+.fim .botao{margin-top:36px}
+.fim figure{margin:0;aspect-ratio:1;border-radius:50%;overflow:hidden;border:12px solid var(--gema);transform:translateX(18%) scale(1.18)}
+.fim figure img{width:100%;height:100%;object-fit:cover}
+
+footer{background:var(--folha);color:var(--papel);padding-block:48px;font-size:15px}
+footer .caixa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer small{display:block;width:100%;border-top:1px solid rgb(243 245 239 / .2);padding-top:20px;font-size:14px}
+footer small a{min-height:0}
+
+.barra{display:none}
+
+/* entrada do hero, uma vez */
+@media (prefers-reduced-motion:no-preference){
+  .hero__texto>*{animation:sobe .7s cubic-bezier(.22,1,.36,1) backwards}
+  .hero__texto>*:nth-child(2){animation-delay:.08s}.hero__texto>*:nth-child(3){animation-delay:.16s}.hero__texto>*:nth-child(4){animation-delay:.24s}
+  .prato{animation:gira 1.1s cubic-bezier(.22,1,.36,1) .1s backwards}
+  .legenda{animation:sobe .6s cubic-bezier(.22,1,.36,1) .7s backwards}
 }
-@media (max-width: 1023px) {
-  .pic { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-24deg) scale(.86)}}
+
+@media (max-width:1023px){
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:8px var(--margem) 20px;background:var(--papel);border-bottom:1px solid rgb(23 53 42 / .2);display:none}
+  .menu.aberto{display:flex}
+  .menu a{min-height:52px;font-size:19px;width:100%}
+  .topo .caixa{display:flex}
+  .abre-menu{display:block}
+  .topo .botao{display:none}
+  .hero::after{display:none}
+  .hero .caixa{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:40px 0;gap:0}
+  .palco{justify-self:stretch;width:auto;margin:48px calc(-1 * var(--margem)) 0;padding:40px var(--margem) 56px;background:var(--folha)}
+  .prato{max-width:520px;margin-inline:auto}
+  .legenda{left:var(--margem);bottom:24px}
+  .metodo .caixa,.quem .caixa,.fim .caixa{grid-template-columns:minmax(0,1fr)}
+  .metodo figure{min-height:0;aspect-ratio:4/3;order:2;margin-bottom:32px}
+  .retrato{margin-inline:auto;max-width:300px}
+  .linha{grid-template-columns:minmax(0,1fr);margin-top:44px}
+  .linha::before{left:11px;right:auto;top:8px;bottom:40px;width:6px;height:auto;background:linear-gradient(var(--beterraba),var(--gema),var(--broto))}
+  .linha li{position:relative;padding:0 0 40px 56px}
+  .linha .ponto{position:absolute;left:0;top:8px;margin:0}
+  .linha .quando{height:auto;margin-bottom:6px;font-size:34px}
+  .ofertas{grid-template-columns:minmax(0,1fr);max-width:560px;margin-top:40px}
+  .oferta--destaque{order:-1;padding-block:40px}
+  .fim figure{transform:none;width:min(100%,360px);justify-self:center}
 }
-@media (max-width: 639px) {
-  .logo-extra { display: none; }
-  main > .g2m .pic { height: 560px; aspect-ratio: auto; margin: 0; align-self: start; }
-  .grid > .plan.span-4 { grid-column: 1 / -1; }
-  .plan .tile__media { aspect-ratio: auto; height: 330px; }
-  .plan .tile__media > img { aspect-ratio: auto; width: 100%; height: 100%; }
+@media (max-width:639px){
+  .principios,.antes ul{grid-template-columns:minmax(0,1fr)}
+  .hero .botao,.fim .botao,.oferta .botao{width:100%}
+  .dias div{flex-wrap:nowrap}
+  .dias button{flex:1 1 auto;padding-inline:10px;font-size:15px}
+  .hero .caixa{display:flex;flex-direction:column;align-items:stretch;padding-top:28px}
+  .hero__texto{display:contents}
+  .hero h1{order:1}.hero__sub{order:2;margin-top:16px}.dias{order:3;margin-top:22px}.palco{order:4}.hero .acoes{order:5;margin:0;padding-block:24px 40px;justify-content:center}
+  .palco{margin-top:20px;padding-top:24px}
+  .prato{width:min(66vw,300px);padding:9px}
+  .legenda{position:relative;left:auto;bottom:auto;max-width:none;margin-top:-20px}
+  .palco{padding-bottom:32px}
+  details p{padding-right:0}
+  footer{padding-bottom:128px}
+  .barra{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px var(--margem) calc(12px + env(safe-area-inset-bottom));background:var(--papel);border-top:1px solid rgb(23 53 42 / .18);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .barra.visivel{transform:none;visibility:visible}
+  .barra .botao{width:100%}
 }
-@media (max-width: 359px) {
-  .nav:not(.is-open) .nav__actions { display: none; }
-  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
-}
-@media (min-width: 1024px) { .plan .tile__media, .plan .tile__media > img { aspect-ratio: 1 / 1; } }
-@media (min-width: 800px) and (max-width: 1023px) { #agendar .grid > .pic { min-height: 680px; } }
-#agendar .btn-row { margin-top: var(--s-6); }
-.wa-icon { width: 24px; height: 24px; margin-right: var(--s-2); vertical-align: -5px; }
-.onward { margin: var(--s-5) 0 0; }
-@media (max-width: 639px) {
-  .col-extra { display: none; }
-  footer.closing .closing__links .grid > .footer__col { grid-column: auto / span 4; }
-}
-@media (max-width: 639px) { #diferenciais .rows > li, #duvidas .faq > .faq__item { padding-block: 30px; } #diferenciais .rows > li:first-child, #duvidas .faq > .faq__item:first-child { padding-top: 0; } }
-@media (max-width: 639px) { #diferenciais .rows > li { padding-block: 26px; } #diferenciais .rows > li:first-child { padding-top: 0; } }
-@media (min-width: 640px) and (max-width: 1023px) { .pic.approach-pic { height: 440px; aspect-ratio: auto; margin-top: var(--s-6); } }
-@media (max-width: 639px) { .pic.approach-pic { height: 360px; aspect-ratio: auto; margin-top: var(--s-6); } }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 <body>
-<!-- kind: service. deal: hero split, nav-split, close-type, footer-columns, rhythm dark-band, buttons solid, mark wordmark,
-     palette three-stones (pedra e oliva: bancada, cerâmica e ervas), type albert,
-     moments word-highlight (#abordagem) e picture-develops (#referencias) -->
-<header class="nav nav--split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Ir para o conteúdo</a>
-    <a class="nav__logo" href="#top" aria-label="Alvorim Nutrição">Alvorim<span class="logo-extra">&nbsp;Nutrição</span></a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#diferenciais">Método</a></div>
-      <div class="nav__item"><a class="nav__link" href="#como-funciona">Etapas</a></div>
-      <div class="nav__item"><a class="nav__link" href="#planos">Planos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#duvidas">Dúvidas</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta.">Agendar uma consulta</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+<!--
+  MODELO PARA PERSONALIZAR
+  1. WhatsApp: troque a constante WHATSAPP no final do arquivo (e, por segurança, os links wa.me).
+  2. Nome da nutricionista, CRN e retrato: seção #quem.
+  3. Marca "Alvorim Nutrição", planos, prazos e perguntas: são fictícios.
+  4. Fotos: provisórias, de bancos livres (créditos em credits.html).
+-->
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo no-hero">
+  <div class="caixa">
+    <a class="marca" href="#conteudo">Alvorim Nutrição</a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#quem">Quem atende</a></li>
+      <li><a href="#etapas">Etapas</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <a class="botao" data-msg="Olá! Quero agendar uma consulta." href="https://wa.me/5500000000000"><img src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Agendar pelo WhatsApp</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Nutrição clínica e reeducação alimentar</h1>
-        <p class="hero__lead">Um plano alimentar montado sobre a sua rotina, o que você cozinha e os seus exames. São 3 formatos de atendimento, no consultório ou por vídeo.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta.">Agendar uma consulta</a><a class="btn btn--secondary" href="#planos">Comparar os planos</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="assets/img/photo-f200998316.webp" srcset="assets/img/photo-f200998316-1280.webp 1280w, assets/img/photo-f200998316-500.webp 500w, assets/img/photo-f200998316-960.webp 960w, assets/img/photo-f200998316.webp 1920w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 75vw" width="1920" height="1277" alt="Mãos cortando pimentões vermelhos sobre uma tábua, ao lado de um cesto de legumes" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="alimentos">
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section g2m" id="diferenciais" aria-labelledby="diferenciais-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="diferenciais-h">Método do plano alimentar</h2></div>
-        <ul class="rows">
-          <li><span class="rows__name">Cardápio com a sua comida<small data-assumed>O plano parte do que você já come, compra e sabe preparar, com trocas para os dias corridos.</small></span></li>
-          <li><span class="rows__name">Orientação com explicação<small data-assumed>Cada ajuste vem com o motivo, para você decidir bem fora de casa.</small></span></li>
-          <li><span class="rows__name">Exames na conversa<small data-assumed>Os resultados recentes entram na avaliação e orientam as prioridades.</small></span></li>
-          <li><span class="rows__name">Retornos para ajustar<small data-assumed>O plano muda quando o trabalho, o treino ou a saúde mudam.</small></span></li>
-        </ul>
-        <p class="onward"><a class="link" href="#planos">Comparar os planos</a></p>
-      </div>
-      <figure class="pic span-6 start-7"><img src="assets/img/photo-f112554845.webp" srcset="assets/img/photo-f112554845-500.webp 500w, assets/img/photo-f112554845-960.webp 960w, assets/img/photo-f112554845.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1279px) 90vw, 50vw" width="1280" height="853" alt="Pimentões, brócolis, milho e tomates sobre uma bancada escura" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></figure>
-    </div>
-  </section>
-
-  <section class="section statement" id="abordagem" data-moment="word-highlight" aria-label="Abordagem">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <p class="t-label">Abordagem</p>
-        <p class="mo-wh__text" data-assumed>Comer bem precisa caber na semana de quem trabalha, estuda e cuida de casa. Por isso o plano começa pela sua <strong>rotina</strong> e muda junto com ela.</p>
-      </div>
-      <figure class="pic approach-pic span-6 start-7"><img src="assets/img/photo-f193561852.webp" srcset="assets/img/photo-f193561852-500.webp 500w, assets/img/photo-f193561852-960.webp 960w, assets/img/photo-f193561852.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 90vw, 50vw" width="1280" height="1910" alt="Mesa de cozinha com frutas, legumes, potes e tigelas" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></figure>
-    </div>
-  </section>
-
-  <section class="section" id="como-funciona" style="--hm: 2" aria-labelledby="como-funciona-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="como-funciona-h">Etapas do atendimento</h2><p>Três etapas, da primeira conversa aos retornos.</p></div>
-      <div class="grid">
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f186092172.webp" srcset="assets/img/photo-f186092172-500.webp 500w, assets/img/photo-f186092172-960.webp 960w, assets/img/photo-f186092172.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="1917" alt="Pessoa fazendo anotações ao lado de uma salada e uma fruteira" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Primeira consulta</h3>
-          <p data-assumed>Em 60 minutos, conversamos sobre saúde, horários, preferências e objetivos.</p>
-        </a>
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f18688674.webp" srcset="assets/img/photo-f18688674-500.webp 500w, assets/img/photo-f18688674-960.webp 960w, assets/img/photo-f18688674.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="873" alt="Cenoura, salsão e cebola picados sobre uma tábua de madeira" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Plano alimentar</h3>
-          <p data-assumed>Em até 5 dias úteis, você recebe o cardápio, as trocas e a lista de compras.</p>
-        </a>
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f132083242.webp" srcset="assets/img/photo-f132083242-500.webp 500w, assets/img/photo-f132083242-960.webp 960w, assets/img/photo-f132083242.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="849" alt="Cebola roxa, ervas e pimenta em grãos sobre uma tábua" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Retornos</h3>
-          <p data-assumed>A cada 30 dias, revemos o que funcionou e ajustamos o plano.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-inverse g2m" id="referencias" aria-labelledby="referencias-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="referencias-h">Como conferir o atendimento antes de agendar</h2></div>
-        <ul class="rows">
-          <li><span class="rows__name">Registro no conselho<small>Peça o número de inscrição e confirme no site do <a class="link" href="https://www.cfn.org.br/">Conselho Federal de Nutrição</a>.</small></span></li>
-          <li><span class="rows__name">Condições por escrito<small data-assumed>Valor, duração das consultas e regras de remarcação chegam antes da confirmação.</small></span></li>
-          <li><span class="rows__name">Sigilo profissional<small>Os dados de saúde que você informa são tratados com sigilo.</small></span></li>
-          <li><span class="rows__name">Sem promessa de resultado<small>Cada organismo responde de um jeito. A consulta define metas possíveis para o seu caso.</small></span></li>
-        </ul>
-      </div>
-      <figure class="pic span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f186238358.webp" srcset="assets/img/photo-f186238358-500.webp 500w, assets/img/photo-f186238358-960.webp 960w, assets/img/photo-f186238358.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1279px) 90vw, 50vw" width="1280" height="853" alt="Cenouras e pimentões cortados sobre uma tábua redonda, com uma faca" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></figure>
-    </div>
-  </section>
-
-  <section class="section" id="planos" style="--hm: 2" aria-labelledby="planos-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="planos-h">Planos de atendimento</h2><p>O valor de cada formato é informado antes da confirmação.</p></div>
-      <div class="grid">
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f85861140.webp" srcset="assets/img/photo-f85861140-500.webp 500w, assets/img/photo-f85861140-960.webp 960w, assets/img/photo-f85861140.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="1499" alt="Copo com iogurte, kiwi, uva e cereal em camadas" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Consulta avulsa</h3>
-          <p data-assumed>Uma avaliação e orientações iniciais, para quem tem uma dúvida pontual.</p>
-        </a>
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f129781591.webp" srcset="assets/img/photo-f129781591-500.webp 500w, assets/img/photo-f129781591-960.webp 960w, assets/img/photo-f129781591.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="1280" alt="Tigela de iogurte com banana e uvas-passas" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Plano trimestral</h3>
-          <p data-assumed>Plano alimentar, 3 consultas e ajustes entre os retornos.</p>
-        </a>
-        <a class="tile plan span-4" href="#agendar">
-          <div class="tile__media"><img src="assets/img/photo-f120573821.webp" srcset="assets/img/photo-f120573821-500.webp 500w, assets/img/photo-f120573821-960.webp 960w, assets/img/photo-f120573821.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="960" alt="Tigela de salada com feijão, milho e folhas" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></div>
-          <h3>Plano semestral</h3>
-          <p data-assumed>Plano alimentar, 6 consultas e revisão dos exames ao longo do período.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2m" id="duvidas" aria-labelledby="duvidas-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="duvidas-h">Dúvidas sobre a consulta</h2></div>
-        <div class="faq">
-          <div class="faq__item"><h3>Quanto custa a consulta?</h3><p data-assumed>O valor é informado por escrito quando confirmamos o horário, antes do atendimento.</p></div>
-          <div class="faq__item"><h3>O atendimento pode ser on-line?</h3><p data-assumed>Sim. A consulta e os retornos podem ser por vídeo, com envio do plano por e-mail.</p></div>
-          <div class="faq__item"><h3>O que devo levar?</h3><p data-assumed>Exames recentes, a lista de remédios e suplementos em uso e um registro do que comeu em dois dias.</p></div>
-          <div class="faq__item"><h3>Vou precisar cortar alimentos?</h3><p>Depende da sua saúde e do seu objetivo. Qualquer restrição é explicada na consulta.</p></div>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="caixa">
+      <div class="hero__texto">
+        <h1 id="hero-t">Comer bem na semana que você tem.</h1>
+        <p class="hero__sub">Nutrição clínica e reeducação alimentar com um plano montado sobre a sua rotina, no consultório ou por vídeo.</p>
+        <fieldset class="dias">
+          <legend>Como é o seu dia?</legend>
+          <div>
+            <button type="button" aria-pressed="true" data-dia="0" data-nome="Dia corrido" data-prato="Tigela fria com edamame, repolho, pepino, cenoura, tomate e molho. Dá para montar antes.">Corrido</button>
+            <button type="button" aria-pressed="false" data-dia="1" data-nome="Dia de treino" data-prato="Nhoque com tomate, cogumelos, espinafre e salsinha.">De treino</button>
+            <button type="button" aria-pressed="false" data-dia="2" data-nome="Dia em casa" data-prato="Arroz, feijão, folhas refogadas e limão.">Em casa</button>
+          </div>
+        </fieldset>
+        <div class="acoes">
+          <a class="botao" id="cta-hero" data-msg="Olá! Quero agendar uma consulta." href="https://wa.me/5500000000000"><img src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Agendar pelo WhatsApp</a>
+          <a href="#planos">Ver os planos</a>
         </div>
       </div>
-      <figure class="pic span-6 start-7"><img src="assets/img/photo-f186238349.webp" srcset="assets/img/photo-f186238349-500.webp 500w, assets/img/photo-f186238349-960.webp 960w, assets/img/photo-f186238349.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1279px) 90vw, 50vw" width="1280" height="853" alt="Pimentões vermelhos em um caixote de madeira" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></figure>
+      <div class="palco">
+        <div class="prato">
+          <div class="prato__fotos">
+            <img class="ativa" src="assets/img/prato-corrido.webp" srcset="assets/img/prato-corrido-600.webp 600w, assets/img/prato-corrido.webp 1100w" sizes="(max-width:639px) 300px, (max-width:1023px) 520px, 600px" alt="Tigela com edamame, repolho roxo, pepino, cenoura, tomate e molho" width="1100" height="1100" fetchpriority="high">
+            <img src="assets/img/prato-treino.webp" srcset="assets/img/prato-treino-600.webp 600w, assets/img/prato-treino.webp 1100w" sizes="(max-width:639px) 300px, (max-width:1023px) 520px, 600px" alt="" width="1100" height="1100">
+            <img src="assets/img/prato-casa.webp" srcset="assets/img/prato-casa-600.webp 600w, assets/img/prato-casa.webp 1100w" sizes="(max-width:639px) 300px, (max-width:1023px) 520px, 600px" alt="" width="1100" height="1100">
+          </div>
+        </div>
+        <p class="legenda" aria-live="polite"><strong id="prato-nome">Dia corrido</strong><span id="prato-texto">Tigela fria com edamame, repolho, pepino, cenoura, tomate e molho. Dá para montar antes.</span><span>Exemplo ilustrativo, não é prescrição.</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="section g2m" id="agendar" aria-labelledby="agendar-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="agendar-h">Agendamento da consulta pelo WhatsApp</h2><p class="wa-line" data-assumed><img class="wa-icon" loading="lazy" src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Respondemos em até 1 dia útil com os horários livres.</p></div>
-        <ul class="rows">
-          <li><span class="rows__name">Seu nome<small>Diga como prefere ser chamado.</small></span></li>
-          <li><span class="rows__name">Consultório ou vídeo<small data-assumed>Escolha o formato da primeira consulta.</small></span></li>
-          <li><span class="rows__name">Seu objetivo<small>Conte em poucas linhas o que você procura.</small></span></li>
-        </ul>
-        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta.">Agendar uma consulta</a></div>
+  <section class="metodo" id="metodo" aria-labelledby="metodo-t">
+    <div class="caixa">
+      <figure><img src="assets/img/photo-f200998316-960.webp" srcset="assets/img/photo-f200998316-500.webp 500w, assets/img/photo-f200998316-960.webp 960w, assets/img/photo-f200998316-1280.webp 1280w" sizes="(max-width:1023px) 100vw, 60vw" alt="Mãos cortando pimentões sobre uma tábua, ao lado de um cesto de legumes" width="960" height="640" loading="lazy"></figure>
+      <div>
+        <h2 id="metodo-t">O plano começa pela sua rotina</h2>
+        <div class="principios">
+          <div><h3>Com a sua comida</h3><p>Parte do que você já come, compra e sabe preparar.</p></div>
+          <div><h3>Com o motivo</h3><p>Cada ajuste vem explicado, para você decidir bem fora de casa.</p></div>
+          <div><h3>Com os exames</h3><p>Os resultados recentes entram na avaliação e definem as prioridades.</p></div>
+          <div><h3>Com revisão</h3><p>O plano muda quando o trabalho, o treino ou a saúde mudam.</p></div>
+        </div>
       </div>
-      <figure class="pic span-6 start-7"><img src="assets/img/photo-f186238289.webp" srcset="assets/img/photo-f186238289-500.webp 500w, assets/img/photo-f186238289-960.webp 960w, assets/img/photo-f186238289.webp 1280w" sizes="(max-width: 639px) 190vw, (max-width: 1279px) 90vw, 50vw" width="1280" height="853" alt="Mãos picando pimentões sobre uma mesa de madeira com panelas" loading="lazy" decoding="async" data-source="stand-in" data-subject="alimentos"></figure>
+    </div>
+  </section>
+
+  <section class="quem escuro" id="quem" aria-labelledby="antes-t">
+    <div class="caixa">
+      <!-- Troque este espaço pelo retrato: <img class="retrato" src="..." alt="Nome da nutricionista"> -->
+      <div class="retrato" role="img" aria-label="Espaço reservado para a foto da nutricionista">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="22" r="12"/><path d="M10 58c2-14 11-20 22-20s20 6 22 20"/></svg>
+        <span>Foto da nutricionista</span>
+      </div>
+      <div>
+        <blockquote>“Meu trabalho é montar um jeito de comer que você consiga manter numa terça-feira comum.”</blockquote>
+        <p class="assinatura"><strong>Nome da nutricionista</strong>CRN 0, inscrição 00000. Nutrição clínica e reeducação alimentar.</p>
+        <div class="antes">
+          <h2 id="antes-t">Antes de marcar</h2>
+          <ul>
+            <li><b>Registro no conselho</b>Confira o número de inscrição no site do <a href="https://www.cfn.org.br/">Conselho Federal de Nutrição</a>.</li>
+            <li><b>Condições por escrito</b>Valor, duração e regras de remarcação chegam antes da confirmação.</li>
+            <li><b>Sigilo</b>Os dados de saúde que você informa são tratados com sigilo.</li>
+            <li><b>Sem promessa de resultado</b>Cada organismo responde de um jeito. As metas são definidas para o seu caso.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="etapas" id="etapas" aria-labelledby="etapas-t">
+    <div class="caixa">
+      <h2 id="etapas-t">Os primeiros 30 dias do atendimento</h2>
+      <ol class="linha">
+        <li><span class="quando">Dia 1</span><span class="ponto" aria-hidden="true"></span><h3>Primeira consulta</h3><p>Em 60 minutos, conversamos sobre saúde, horários, preferências e objetivos.</p></li>
+        <li><span class="quando">Até o dia 8</span><span class="ponto" aria-hidden="true"></span><h3>Plano alimentar</h3><p>Em até 5 dias úteis, você recebe o cardápio, as trocas e a lista de compras.</p></li>
+        <li><span class="quando">Dia 30</span><span class="ponto" aria-hidden="true"></span><h3>Retorno</h3><p>Revemos o que funcionou na prática e ajustamos o plano.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="planos" id="planos" aria-labelledby="planos-t">
+    <div class="caixa">
+      <div class="planos__topo">
+        <h2 id="planos-t">Escolha o acompanhamento</h2>
+        <p>O valor é informado por escrito antes de você confirmar.</p>
+      </div>
+      <div class="ofertas">
+        <article class="oferta">
+          <h3>Consulta avulsa</h3>
+          <p>Para uma dúvida pontual.</p>
+          <ul><li>1 consulta de 60 minutos</li><li>Orientações por escrito</li><li>Retorno contratado à parte</li></ul>
+          <a class="botao botao--linha" data-msg="Olá! Quero saber sobre a consulta avulsa." href="https://wa.me/5500000000000">Perguntar sobre a avulsa</a>
+        </article>
+        <article class="oferta oferta--destaque escuro">
+          <span class="selo">Bom ponto de partida</span>
+          <h3>Plano trimestral</h3>
+          <p>Para mudar a rotina com tempo de ajustar.</p>
+          <ul><li>3 consultas em 3 meses</li><li>Plano alimentar com trocas</li><li>Lista de compras</li><li>Retorno a cada 30 dias</li></ul>
+          <a class="botao" data-msg="Olá! Quero saber sobre o plano trimestral." href="https://wa.me/5500000000000"><img loading="lazy" src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Pedir o plano trimestral</a>
+        </article>
+        <article class="oferta">
+          <h3>Plano semestral</h3>
+          <p>Para metas de prazo maior.</p>
+          <ul><li>6 consultas em 6 meses</li><li>Tudo do trimestral</li><li>Revisão dos exames no período</li></ul>
+          <a class="botao botao--linha" data-msg="Olá! Quero saber sobre o plano semestral." href="https://wa.me/5500000000000">Perguntar sobre o semestral</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas" aria-labelledby="duvidas-t">
+    <div class="caixa">
+      <h2 id="duvidas-t">Dúvidas frequentes</h2>
+      <details open><summary>Quanto custa a consulta?</summary><p>O valor é informado por escrito quando combinamos o horário, antes do atendimento.</p></details>
+      <details><summary>O atendimento pode ser on-line?</summary><p>Sim. A consulta e os retornos podem ser por vídeo, e o plano chega por e-mail.</p></details>
+      <details><summary>O que devo levar?</summary><p>Exames recentes, a lista de remédios e suplementos em uso e um registro do que comeu em dois dias.</p></details>
+      <details><summary>Vou precisar cortar alimentos?</summary><p>Depende da sua saúde e do seu objetivo. Qualquer restrição é explicada na consulta.</p></details>
+    </div>
+  </section>
+
+  <section class="fim escuro" id="agendar" aria-labelledby="fim-t">
+    <div class="caixa">
+      <div>
+        <h2 id="fim-t">Sua próxima semana começa numa conversa.</h2>
+        <p>Envie seu nome, o formato que prefere e o que você procura.</p>
+        <a class="botao botao--claro" data-msg="Olá! Quero agendar uma consulta." href="https://wa.me/5500000000000"><img loading="lazy" src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Agendar pelo WhatsApp</a>
+      </div>
+      <figure><img src="assets/img/photo-f112554845-960.webp" srcset="assets/img/photo-f112554845-500.webp 500w, assets/img/photo-f112554845-960.webp 960w" sizes="(max-width:1023px) 360px, 40vw" alt="Pimentões, brócolis, cogumelos e tomates sobre uma bancada escura" width="960" height="640" loading="lazy"></figure>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Comece pela primeira consulta</h2><p class="t-lead">No consultório ou por vídeo, no horário que você escolher.</p></div>
-      <a class="btn btn--primary btn--xl" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta.">Agendar uma consulta</a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-5">
-          <a class="nav__logo" href="#top">Alvorim Nutrição</a>
-          <p class="footer__lede">Nutrição clínica e reeducação alimentar.</p>
-        </div>
-        <div class="span-2 footer__col col-extra"><h3>Início</h3><ul><li><a href="#top">Apresentação</a></li><li><a href="#abordagem">Abordagem</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Consultório</h3><ul><li><a href="#diferenciais">Método</a></li><li><a href="#referencias">Como conferir</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Atendimento</h3><ul><li><a href="#como-funciona">Etapas</a></li><li><a href="#planos">Planos</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="#duvidas">Dúvidas</a></li><li><a href="#agendar">Agendamento</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Alvorim Nutrição</span>
-        <a class="credits" href="credits.html">Fotografias via Wikimedia Commons</a>
-      </div>
-    </div>
+<footer class="escuro">
+  <div class="caixa">
+    <a class="marca" href="#conteudo">Alvorim Nutrição</a>
+    <nav aria-label="Rodapé"><a href="#metodo">Método</a><a href="#quem">Quem atende</a><a href="#etapas">Etapas</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+    <small>Página de demonstração: marca, profissional, planos e prazos são fictícios. &copy; 2026. <a href="credits.html">Fotografias via Wikimedia Commons</a></small>
   </div>
 </footer>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+
+<div class="barra"><a class="botao" data-msg="Olá! Quero agendar uma consulta." href="https://wa.me/5500000000000"><img loading="lazy" src="assets/icons/whatsapp.svg" alt="" width="24" height="24">Agendar pelo WhatsApp</a></div>
+
+<script>
+// Número do WhatsApp: 55 + DDD + número, só dígitos.
+const WHATSAPP = '5500000000000';
+document.querySelectorAll('a[data-msg]').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
+});
+
+// Prato do dia
+const fotos = [...document.querySelectorAll('.prato__fotos img')];
+const botoes = [...document.querySelectorAll('.dias button')];
+const alts = ['Tigela com edamame, repolho roxo, pepino, cenoura, tomate e molho', 'Tigela com nhoque, tomate, cogumelos e espinafre', 'Prato com arroz, feijão, folhas refogadas e limão'];
+botoes.forEach(botao => botao.addEventListener('click', () => {
+  const i = Number(botao.dataset.dia);
+  botoes.forEach(b => b.setAttribute('aria-pressed', String(b === botao)));
+  fotos.forEach((f, n) => { f.classList.toggle('ativa', n === i); f.alt = n === i ? alts[n] : ''; });
+  document.getElementById('prato-nome').textContent = botao.dataset.nome;
+  document.getElementById('prato-texto').textContent = botao.dataset.prato;
+}));
+
+// Menu no celular e tablet
+const abre = document.querySelector('.abre-menu');
+const menu = document.getElementById('menu');
+const fecha = () => { menu.classList.remove('aberto'); abre.setAttribute('aria-expanded', 'false'); };
+abre.addEventListener('click', () => abre.setAttribute('aria-expanded', String(menu.classList.toggle('aberto'))));
+menu.addEventListener('click', e => { if (e.target.closest('a')) fecha(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecha(); abre.focus(); } });
+
+// Um só botão de agendar por vez: topo e barra aparecem quando os da página saem da tela
+const topo = document.querySelector('.topo');
+const barra = document.querySelector('.barra');
+const vistos = new Map();
+const alvos = [document.getElementById('cta-hero'), document.querySelector('.fim .botao')];
+const observa = new IntersectionObserver(entradas => {
+  entradas.forEach(e => vistos.set(e.target, e.isIntersecting));
+  topo.classList.toggle('no-hero', !!vistos.get(alvos[0]));
+  barra.classList.toggle('visivel', !alvos.some(a => vistos.get(a)));
+});
+alvos.forEach(a => observa.observe(a));
+
+// Marca no menu a seção em leitura
+const secoes = new IntersectionObserver(entradas => entradas.forEach(e => {
+  const link = menu.querySelector(`a[href="#${e.target.id}"]`);
+  if (link) e.isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section[id]').forEach(s => secoes.observe(s));
+</script>
 </body>
 </html>
